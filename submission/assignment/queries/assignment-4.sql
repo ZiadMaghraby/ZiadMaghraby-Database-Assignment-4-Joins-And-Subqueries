@@ -70,3 +70,20 @@ Inner JOIN [finance].[Invoices] AS i
 ON i.StudentId = sp.Id
 WHERE i.PaidAmount < i.TotalAmount
 ORDER BY (i.TotalAmount - i.PaidAmount) DESC, i.InvoiceNumber ASC
+
+
+-- Task 06
+SELECT 
+	i.InvoiceNumber as Invoice,
+	i.TotalAmount as InvoiceTotal,
+	ISNULL(p.Amount,0) as payment,
+	FORMAT(p.PaidAtUtc, 'yyyy-MM-dd HH:mm') as PaidAt,
+	CASE
+		WHEN p.Id IS NULL THEN 'No Qualifying Payment'
+		ELSE 'Payment Recorded'
+	END AS Status 
+FROM [finance].[Invoices] AS i
+LEFT JOIN [finance].[Payments] AS p 
+ON p.InvoiceId = i.Id 
+AND p.Amount >= 500
+ORDER BY i.InvoiceNumber ASC , p.PaidAtUtc DESC
