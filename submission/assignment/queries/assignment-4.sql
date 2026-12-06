@@ -1,4 +1,4 @@
--- Task 1
+-- Task 01
 SELECT 
 	c.Code as CourseCode,
 	UPPER(c.Title) as CourseName,
@@ -12,10 +12,10 @@ WHERE c.IsActive <> 0
 ORDER BY c.Price Desc , c.Code ASC
 
 
--- Task 2
+-- Task 02
 SELECT 
 	d.Code as DeptCode,
-	d.Name as Departement,
+	d.Name as Department,
 	c.Code as CourseCode,
 	ISNULL(c.Title, 'No Courses Available') as Course
 FROM [academic].[Departments] as d
@@ -25,7 +25,7 @@ WHERE d.IsDeleted <> 1
 ORDER BY d.Name ASC , c.Title
 
 
--- Task 3
+-- Task 03
 SELECT 
 	sp.StudentNumber AS StudentNo,
 	CONCAT(u.FirstName , ' ' , u.LastName) as FullName,
@@ -42,3 +42,14 @@ WHERE u.IsDeleted <> 1
 ORDER BY sp.AdmissionDate DESC , sp.StudentNumber ASC
 
 
+-- Task 04
+SELECT
+	c.Code,
+	c.Title as Course,
+	CAST(c.CreditHours as tinyint) as CreditHours,
+	c.Price
+FROM [academic].[Courses] AS c
+LEFT JOIN [content].[CourseModules] AS cm
+	ON cm.CourseId = c.id
+WHERE cm.Id is null and c.IsActive = 1
+ORDER BY c.CreditHours DESC, c.Title ASC
