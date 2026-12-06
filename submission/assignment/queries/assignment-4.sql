@@ -25,5 +25,20 @@ WHERE d.IsDeleted <> 1
 ORDER BY d.Name ASC , c.Title
 
 
+-- Task 3
+SELECT 
+	sp.StudentNumber AS StudentNo,
+	CONCAT(u.FirstName , ' ' , u.LastName) as FullName,
+	u.Email,
+	ISNULL(u.PhoneNumber, 'Not Provided') as Phone,
+	sp.AdmissionDate as Admitted ,
+	DATEDIFF(DAY, SP.AdmissionDate, SYSUTCDATETIME()) as DaysSinceAdmission,
+	SP.CurrentGpa as GPA
+	
+FROM [identity].[Users] AS u
+INNER JOIN [identity].[StudentProfiles] AS sp 
+on sp.UserId = u.id
+WHERE u.IsDeleted <> 1
+ORDER BY sp.AdmissionDate DESC , sp.StudentNumber ASC
 
-SELECT IsDeleted, COUNT(*) FROM academic.Departments GROUP BY IsDeleted;
+
