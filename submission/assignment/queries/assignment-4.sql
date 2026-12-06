@@ -53,3 +53,20 @@ LEFT JOIN [content].[CourseModules] AS cm
 	ON cm.CourseId = c.id
 WHERE cm.Id is null and c.IsActive = 1
 ORDER BY c.CreditHours DESC, c.Title ASC
+
+
+-- Task 05
+SELECT 
+	sp.StudentNumber as StudentNo,
+	i.InvoiceNumber as Invoice,
+	i.TotalAmount as Total,
+	i.PaidAmount as Paid,
+	(i.TotalAmount - i.PaidAmount) as Remaining,
+	FORMAT(i.DueAtUtc, 'yyyy-MM-dd HH:mm') as DueAtUtc,
+	DATEDIFF(DAY,SYSUTCDATETIME(),I.DueAtUtc) AS DaysUntilDue
+
+FROM [identity].[StudentProfiles] as sp 
+Inner JOIN [finance].[Invoices] AS i
+ON i.StudentId = sp.Id
+WHERE i.PaidAmount < i.TotalAmount
+ORDER BY (i.TotalAmount - i.PaidAmount) DESC, i.InvoiceNumber ASC
