@@ -105,7 +105,7 @@ ORDER BY a.StartDate DESC, Section ASC
 
 
 -- Task 08
--- I noticed there is inconsistant data (Final Score 99 and Grade C)
+-- I noticed that there is inconsistant data (Final Score 99 and Grade C)
 SELECT 
 	sp.StudentNumber as StudentNo,
 	CONCAT(u.FirstName , ' ' , u.LastName) as FullName,
@@ -141,3 +141,28 @@ ON CM.CourseId = C.Id
 LEFT JOIN [content].[Lessons] AS L
 ON L.ModuleId = CM.Id
 ORDER BY Course ASC, cm.SortOrder ASC, l.SortOrder ASC
+
+
+-- Task 10
+SELECT 
+	IP.EmployeeNumber as EmployeeNo,
+	CONCAT(u.FirstName , ' ' , u.LastName) as Instructor,
+	IP.AcademicTitle AS Title,
+	c.Title as Course,
+	s.SectionCode as Section,
+	DATEDIFF(MONTH, ip.HireDate,SYSUTCDATETIME()) as MonthsOfService,
+	CASE 
+		WHEN SI.isPrimary = 1 then 'Lead Instructor'
+		ELSE 'Supporting Instructor'
+	END AS Responsibility
+
+FROM [identity].[InstructorProfiles] AS IP
+JOIN [identity].[Users] AS U 
+ON U.ID = IP.UserId
+JOIN delivery.SectionInstructors AS SI
+ON ip.Id = si.InstructorId
+JOIN [delivery].[Sections] AS S
+ON SI.SectionId = S.Id	
+JOIN [academic].[Courses] AS C
+ON C.Id = S.CourseId
+order by ip.HireDate ASC , Instructor ASC
