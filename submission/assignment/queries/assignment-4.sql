@@ -103,3 +103,23 @@ ON a.Id = s.TermId
 where c.IsActive = 1
 ORDER BY a.StartDate DESC, Section ASC
 
+
+-- Task 08
+-- I noticed there is inconsistant data (Final Score 99 and Grade C)
+SELECT 
+	sp.StudentNumber as StudentNo,
+	CONCAT(u.FirstName , ' ' , u.LastName) as FullName,
+	s.SectionCode as Section,
+	FORMAT(e.EnrolledAtUtc, 'yyyy-MM-dd HH:mm') as EnrolledAtUtc,
+	e.FinalScore as FinalScore,
+	ISNULL(e.FinalGrade,'Pending') as Grade
+
+FROM [delivery].[Enrollments] AS e 
+JOIN [identity].[StudentProfiles] AS SP
+ON sp.Id = e.StudentId
+JOIN delivery.Sections as s
+ON s.Id = e.SectionId
+JOIN [identity].[Users] as u
+ON u.Id = sp.UserId
+ORDER BY FinalScore DESC, StudentNo ASC
+
